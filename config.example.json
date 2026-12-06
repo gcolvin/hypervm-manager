@@ -1,0 +1,23 @@
+{
+  "node_name": "my node",
+  "node_address": "localhost:8000",
+  "network": "testnet",
+  "node_port": 8000,
+  "admin_port": 8005,
+  "config_dir": "~/.hypervm-manager",
+  "aims": {
+    "0": {"address": "127.0.0.1:4000", "image_name": "reference-aim", "image_tag": "0.1",
+          "labels": {}, "uri_cost": {}}
+  },
+  "payment_engine": {"driver": "null", "address": "null"},
+  "accepting_currencies": ["HyPC", "USDC"],
+  "currency_exchange": {
+    "USD-HyPC": {"type": "fixed", "rate": 1.0},
+    "USDC-HyPC": {"type": "fixed", "rate": 1.0}
+  },
+  "seed_hosts": [],
+  "merklizer_host": null,
+  "hypervm": {"address": "/tmp/hypervm.sock", "vm": "python", "timeout": 60,
+              "price": {"per_call": 1, "per_second": 1000}},
+  "loops": {"aim_health": 30, "gossip": 60, "merkle": 60, "passive_receipts": 60, "monitor": 60}
+}

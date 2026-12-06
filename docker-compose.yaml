@@ -1,0 +1,46 @@
+# A whole node: hypervm (jailed), the reference AIM in slot 0, and the
+# node manager in front of both.  Expects hypervm checked out beside this
+# repository (../hypervm).  Not yet run on a machine with Docker; see
+# README.md "Status".
+#
+#   docker compose up --build
+#   python3 client/hypervm.py 127.0.0.1:6666 'print("hello")'     # the VM directly
+#   curl http://127.0.0.1:8000/info                                 # the node
+#   curl http://127.0.0.1:8000/aim/0/manifest.json                  # the AIM through the node
+#
+# The manager's admin listener stays on the host's loopback (127.0.0.1:8005).
+services:
+  hypervm:
+    build:
+      context: ../hypervm
+      dockerfile: sample/Dockerfile
+    # nsjail needs user namespaces and mounts; see sample/Dockerfile for the
+    # tighter alternative to unconfined
+    security_opt:
+      - seccomp=unconfined
+      - apparmor=unconfined
+    ports:
+      - "6666:6666"
+
+  aim:
+    build:
+      context: .
+      dockerfile: aim/Dockerfile
+    # no published port: only the manager talks to it
+
+  manager:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - hypervm
+      - aim
+    volumes:
+      - manager-state:/state
+      - ./config.compose.json:/state/config.json:ro
+    ports:
+      - "8000:8000"
+      - "127.0.0.1:8005:8005"
+
+volumes:
+  manager-state:

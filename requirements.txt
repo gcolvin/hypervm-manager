@@ -1,0 +1,5 @@
+# The node manager needs two packages beyond the standard library:
+eth-account>=0.11     # EIP-191 signature recovery (COMPAT.md 6.3) and the hot wallet (10.4)
+ecdsa>=0.18           # the receipt signatures (COMPAT.md 10.1, 15) and signing.pem
+# The tests need nothing more.  manager/tests/test_public_client.py also wants
+# web3, requests and websocket-client, to run the real pyhypercycle-aim client.

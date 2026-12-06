@@ -1,0 +1,14 @@
+{
+  "node_name": "hypervm node",
+  "node_address": "localhost:8000",
+  "network": "testnet",
+  "config_dir": "/state",
+  "bind_admin": "0.0.0.0",
+  "aims": {
+    "0": {"address": "aim:4000", "image_name": "reference-aim", "image_tag": "0.1",
+          "labels": {"royalty_fee": "100"}, "uri_cost": {}}
+  },
+  "payment_engine": {"driver": "null", "address": "null"},
+  "hypervm": {"address": "hypervm:6666", "vm": "python", "timeout": 60,
+              "price": {"per_call": 1, "per_second": 1000}}
+}
