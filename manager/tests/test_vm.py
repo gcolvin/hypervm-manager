@@ -25,10 +25,11 @@ class Section15VM(unittest.TestCase):
         cls.tmp = tempfile.mkdtemp(prefix="hypervm-vm-test-")
         os.chmod(cls.tmp, 0o755)
         cls.sock = os.path.join(cls.tmp, "sock")
+        cls.log = open(os.path.join(cls.tmp, "server.log"), "w")
         cls.server = subprocess.Popen(
             [HYPERVM, "-n", "4", cls.sock, VMEXEC, "-t", "2", "-c", "2", "-m", "256", "-p", "8",
              "-r", "2", HYPERVM_DIR, os.path.join(cls.tmp, "code")],
-            stdout=open(os.path.join(cls.tmp, "server.log"), "w"), stderr=subprocess.STDOUT)
+            stdout=cls.log, stderr=subprocess.STDOUT)
         for _ in range(50):
             if os.path.exists(cls.sock):
                 break
@@ -43,6 +44,7 @@ class Section15VM(unittest.TestCase):
         cls.stack.close()
         cls.server.terminate()
         cls.server.wait()
+        cls.log.close()
 
     def funded(self, units=1000):
         c = Client(self.stack)
