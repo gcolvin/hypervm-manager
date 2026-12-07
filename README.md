@@ -134,8 +134,9 @@ ephemeral ports with a fresh state directory per test class.
 
 ## Status
 
-A prototype.  It passes its tests against the reference AIM, a real
-hypervm and the unmodified public client, and the old admin UI runs
-against it.  It has not faced a real network, a merklizer or a chain;
-the ethereum driver is a stub (DRIVERS.md says what the real one must
-check), and the Docker files are unrun.
+A prototype, capped in this form on 6 December 2026.  It passes its
+tests against the reference AIM, a real hypervm and the unmodified
+public client, and the old admin UI runs against it.  It has not faced
+a real network, a merklizer or a chain; the ethereum driver is a stub
+(DRIVERS.md says what the real one must check), and the Docker files
+are unrun.
