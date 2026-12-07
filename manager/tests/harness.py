@@ -7,8 +7,9 @@ Run the tests from the repository root:
 
     python3 -m unittest discover -s manager/tests -t .
 
-The /vm tests need hypervm built; they look for it in HYPERVM_DIR, or in
-a checkout of hypervm beside this repository.
+The /vm tests need hypervm built; they look for its programs in
+HYPERVM_DIR, or in the build directory of a checkout beside this
+repository (../hypervm/build).
 """
 import hashlib
 import json
@@ -25,7 +26,7 @@ from http.server import ThreadingHTTPServer
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
-HYPERVM_DIR = os.environ.get("HYPERVM_DIR") or os.path.join(os.path.dirname(ROOT), "hypervm")
+HYPERVM_DIR = os.environ.get("HYPERVM_DIR") or os.path.join(os.path.dirname(ROOT), "hypervm", "build")
 
 from aim import reference_aim                      # noqa: E402
 from manager import admin, server                   # noqa: E402

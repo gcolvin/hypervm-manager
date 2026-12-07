@@ -25,7 +25,7 @@ With hypervm checked out and built beside this repository (`../hypervm`):
     pip install -r requirements.txt
     make test                                   # 72 tests: COMPAT.md, /vm, admin, loops
 
-    ../hypervm/hypervm /tmp/hypervm.sock ../hypervm/vmexec ../hypervm &    # the VM
+    ../hypervm/build/hypervm /tmp/hypervm.sock ../hypervm/build/vmexec ../hypervm/build &    # the VM
     make aim &                                  # the reference AIM in slot 0, port 4000
     cp config.example.json config.json
     make run                                    # public :8000, admin 127.0.0.1:8005
@@ -124,7 +124,7 @@ Docker.
 | File                    | Checks                                                   |
 |-------------------------|----------------------------------------------------------|
 | `test_compat.py`        | COMPAT.md sections 2 to 11, one class per section         |
-| `test_vm.py`            | `/vm` against a real hypervm; needs hypervm built in `HYPERVM_DIR` (default `../hypervm`) |
+| `test_vm.py`            | `/vm` against a real hypervm; needs its programs in `HYPERVM_DIR` (default `../hypervm/build`) |
 | `test_admin.py`         | every admin route answers; the shapes the UI reads        |
 | `test_loops.py`         | AIM health, gossip between two nodes, the monitor log, passive receipts |
 | `test_public_client.py` | the real `pyhypercycle-aim` client; needs `HYPERCYCLE_CLIENT=<path>` and web3 |

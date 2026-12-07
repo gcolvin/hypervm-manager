@@ -1,6 +1,6 @@
 """
-COMPAT.md section 15: /vm through hypervm.  Needs hypervm built, in
-HYPERVM_DIR or in a checkout beside this repository; skipped otherwise.
+COMPAT.md section 15: /vm through hypervm.  Needs hypervm built, with
+its programs in HYPERVM_DIR or in ../hypervm/build; skipped otherwise.
 """
 import json
 import os

@@ -4,9 +4,10 @@
 #   make run          start the node with ./config.json (copy config.example.json first)
 #   make aim          start the reference AIM on port 4000
 #
-# The /vm tests need hypervm built in HYPERVM_DIR (default ../hypervm).
+# The /vm tests need hypervm built; HYPERVM_DIR is the directory with its
+# programs (default ../hypervm/build: a checkout beside this one, after make).
 
-HYPERVM_DIR ?= ../hypervm
+HYPERVM_DIR ?= ../hypervm/build
 export HYPERVM_DIR
 
 .PHONY: test run aim
