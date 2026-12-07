@@ -7,6 +7,9 @@ interface and the old computation receipts, byte for byte; and it adds
 `/vm`, which runs code the requester sends through
 [hypervm](https://github.com/gcolvin/hypervm).  [COMPAT.md](COMPAT.md)
 is the contract; `manager/tests` is that contract as tests.
+[TRANSITION.md](TRANSITION.md) is the overview for an engineer who
+knows the old node: what is kept, what changed and why, where each
+old piece went.
 
 About 2,000 lines of Python, standard library plus two packages
 (`eth-account` for EIP-191 signatures, `ecdsa` for the receipts).  One
